@@ -1,0 +1,6 @@
+data/raw/
+data/normalized/
+*.evtx
+*.zip
+__pycache__/
+.venv/
