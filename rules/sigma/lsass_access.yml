@@ -1,0 +1,26 @@
+title: Suspicious Access to LSASS Memory
+id: 3c1f7a2e-8b4d-4e5a-9f10-6a2d1c7e0b11
+status: experimental
+description: Detects a process opening lsass.exe with memory read or full access rights, a pattern used to dump credentials.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Thanush
+date: 2026/12/11
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x1FFFFF'
+  condition: selection
+falsepositives:
+  - Antivirus and EDR products scanning LSASS
+  - Legitimate debuggers and security tools
+level: high
