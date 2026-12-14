@@ -1,0 +1,23 @@
+title: PowerShell Script Block Decoding Base64 Gzip Payload
+id: 2f6b8d4a-7c1e-4a3b-9e5d-8b0c6f1a3e72
+status: experimental
+description: Detects PowerShell script blocks that decode a base64 string and decompress it with GzipStream, a common way to hide and run a second-stage payload.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Thanush
+date: 2026/12/14
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: ps_script
+  product: windows
+detection:
+  selection:
+    ScriptBlockText|contains|all:
+      - 'FromBase64String'
+      - 'GzipStream'
+  condition: selection
+falsepositives:
+  - Legitimate installers or admin tools that unpack compressed data (review the script contents)
+level: high
