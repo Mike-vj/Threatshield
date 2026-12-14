@@ -1,0 +1,24 @@
+title: Startup Folder Redirected via User Shell Folders Registry Value
+id: 5e8a3c1d-2b7f-4d9e-8c60-1f4a7b9d2e35
+status: experimental
+description: Detects a write to the per-user User Shell Folders startup value that points the Startup folder somewhere other than the default AppData location, a persistence method that runs attacker payloads at logon.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Thanush
+date: 2026/12/14
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: '\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders\startup'
+  filter_default:
+    Details|startswith: '%APPDATA%'
+  condition: selection and not filter_default
+falsepositives:
+  - Folder redirection configured by administrators or roaming profile tools
+  - Software that relocates the Startup folder for legitimate reasons (review the Image field)
+level: high
