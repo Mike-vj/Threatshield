@@ -11,7 +11,7 @@ Status key:
 | T1070.001 | Clear Windows Event Logs | Defense Evasion | EVTX `DE_1102_security_log_cleared` (Security 1102) | `clear_windows_event_logs.yml` | **Validated** |
 | T1547.001 | Registry Run Keys / Startup Folder | Persistence | EVTX `persistence_startup_UserShellStartup_Folder_Changed` (Sysmon 13) | `registry_startup_folder_redirect.yml` | **Validated** |
 | T1059.001 | PowerShell | Execution | EVTX `phish_windows_credentials_powershell_scriptblockLog_4104` (4104) | `powershell_base64_gzip_scriptblock.yml` | **Validated** (base64/gzip payload; benign control 0 of 20 matches) |
-| T1053.005 | Scheduled Task | Persistence | Not yet located | Not written | Not started |
+| T1053.005 | Scheduled Task | Persistence | EVTX `temp_scheduled_task_4698_4699` (Security 4698) | `scheduled_task_cmd_temp_output.yml` | **Validated** (cmd.exe + Temp output; benign control: 4 VM events, 0 matches) |
 | T1021.002 | SMB/Windows Admin Shares | Lateral Movement | Not yet located | Not written | Not started |
 | T1078 | Valid Accounts | Initial Access | EVTX `persist_valid_account_guest_rid_hijack` (not yet verified) | Not written | Not started |
 
@@ -21,3 +21,4 @@ Status key:
 
 ## Known gaps
 - T1059.001: the obfuscated download cradle in the phish file (event 1, ScriptBlock ID fdd51159-9602-40cb-839d-c31039ebbc3a) is not detected by the base64/gzip rule. A separate string-based rule is needed.
+- T1053.005: the lateral-movement task file `LM_ScheduledTask_ATSVC_target_host` is not tested. The rule only covers the cmd.exe temp-redirect pattern.
