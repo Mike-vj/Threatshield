@@ -1,0 +1,24 @@
+title: Windows Security or System Event Log Cleared
+id: 9b4f2d7e-3c1a-4e8b-b5a6-7d0c2e9f1a48
+status: experimental
+description: Detects clearing of the Security or System event log, a defense evasion step used to remove evidence of attacker activity.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Thanush
+date: 2026/12/14
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+detection:
+  selection_security:
+    Channel: Security
+    EventID: 1102
+  selection_system:
+    Channel: System
+    EventID: 104
+  condition: 1 of selection_*
+falsepositives:
+  - Administrators clearing logs during approved maintenance (verify the account and host)
+level: high
