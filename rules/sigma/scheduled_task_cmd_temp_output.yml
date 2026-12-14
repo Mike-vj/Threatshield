@@ -1,0 +1,25 @@
+title: Scheduled Task Runs cmd.exe Writing Output to Temp
+id: 8a1d5e3f-4b2c-4e7a-9d86-3c0f2b7e5a19
+status: experimental
+description: Detects a scheduled task whose action runs cmd.exe and redirects output into a Temp folder, a pattern used to persist or run discovery as SYSTEM and collect results.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Thanush
+date: 2026/12/14
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+    TaskContent|contains|all:
+      - 'cmd.exe'
+      - '\Temp\'
+  condition: selection
+falsepositives:
+  - Software installers or maintenance scripts that log output to a Temp folder (review the task author and command)
+level: high
