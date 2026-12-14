@@ -10,7 +10,7 @@ Status key:
 | T1003.001 | LSASS Memory | Credential Access | Mordor `psh_lsass_memory_dump_comsvcs` (Sysmon 1, 10) | `lsass_access.yml`, `lsass_comsvcs_minidump.yml` | **Validated** |
 | T1070.001 | Clear Windows Event Logs | Defense Evasion | EVTX `DE_1102_security_log_cleared` (Security 1102) | `clear_windows_event_logs.yml` | **Validated** |
 | T1547.001 | Registry Run Keys / Startup Folder | Persistence | EVTX `persistence_startup_UserShellStartup_Folder_Changed` (Sysmon 13) | `registry_startup_folder_redirect.yml` | **Validated** |
-| T1059.001 | PowerShell | Execution | EVTX/Mordor execution sample (not yet confirmed) | Not written | Not started |
+| T1059.001 | PowerShell | Execution | EVTX `phish_windows_credentials_powershell_scriptblockLog_4104` (4104) | `powershell_base64_gzip_scriptblock.yml` | **Validated** (base64/gzip payload; benign control 0 of 20 matches) |
 | T1053.005 | Scheduled Task | Persistence | Not yet located | Not written | Not started |
 | T1021.002 | SMB/Windows Admin Shares | Lateral Movement | Not yet located | Not written | Not started |
 | T1078 | Valid Accounts | Initial Access | EVTX `persist_valid_account_guest_rid_hijack` (not yet verified) | Not written | Not started |
@@ -18,3 +18,6 @@ Status key:
 ## Negative controls
 - `psh_powershell_httplistener` (Mordor): 67 Sysmon event 10 records, all benign access to svchost, powershell, conhost, and similar processes. Both T1003.001 rules return 0 matches.
 - EVTX `de_powershell_execpolicy_changed_sysmon_13` (Defense Evasion): 0 matches for the event log clearing rule.
+
+## Known gaps
+- T1059.001: the obfuscated download cradle in the phish file (event 1, ScriptBlock ID fdd51159-9602-40cb-839d-c31039ebbc3a) is not detected by the base64/gzip rule. A separate string-based rule is needed.
