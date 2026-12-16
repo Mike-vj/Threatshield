@@ -1,0 +1,22 @@
+title: Scheduled Task Deleted
+id: 0f5b9c2a-7d4e-4a1b-8e36-2c9d1f7a6b84
+status: experimental
+description: Detects deletion of a scheduled task (Security 4699). Used as the second step in correlation rules, not alerted on its own.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Thanush
+date: 2026/12/16
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4699
+  condition: selection
+falsepositives:
+  - Routine task cleanup by administrators or software uninstallers
+level: informational
+generate: false

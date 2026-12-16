@@ -1,0 +1,24 @@
+title: Scheduled Task With Temp Output Created and Deleted Within One Minute
+id: 4b7e1d9c-2a6f-4e8b-9c03-5f1a8d2e7b40
+status: experimental
+description: Correlates a scheduled task whose action runs cmd.exe with output to a Temp folder (the cmd-plus-Temp rule) with its deletion on the same host by the same account within one minute. A task created and removed this quickly is typical of one-time discovery or staging, as in the Case 01 sample.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Thanush
+date: 2026/12/16
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+correlation:
+  type: temporal_ordered
+  rules:
+    - 8a1d5e3f-4b2c-4e7a-9d86-3c0f2b7e5a19
+    - 0f5b9c2a-7d4e-4a1b-8e36-2c9d1f7a6b84
+  group-by:
+    - Computer
+    - SubjectUserName
+  timespan: 1m
+falsepositives:
+  - Software installers or maintenance scripts that create and remove a temporary task with cmd.exe output to Temp (review the task author and command)
+level: high
