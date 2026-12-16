@@ -1,0 +1,30 @@
+title: Hidden Encoded PowerShell Launched From PowerShell
+id: 6c4e2a8f-1d7b-4e3c-9a52-8f0b6d3e1c97
+status: experimental
+description: Detects powershell.exe started with a hidden window and an encoded or base64-decoding script block, a staged-launch pattern used for second-stage payloads.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Thanush
+date: 2026/12/16
+tags:
+  - attack.execution
+  - attack.defense_evasion
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\powershell.exe'
+  selection_hidden:
+    CommandLine|contains:
+      - '-w hidden'
+      - '-noni'
+  selection_encoded:
+    CommandLine|contains:
+      - 'FromBase64String'
+      - '-enc'
+  condition: selection_image and selection_hidden and selection_encoded
+falsepositives:
+  - Administrative scripts that use encoded commands with a hidden window (review the parent process)
+level: high
