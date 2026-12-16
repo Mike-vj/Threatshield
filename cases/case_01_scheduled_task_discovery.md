@@ -19,6 +19,7 @@ A scheduled task created under the Administrator account ran cmd.exe as LocalSys
 
 ## Root cause
 The task was created by the Administrator account. The data does not show how that account was accessed.
+
 ## Impact
 Discovery output written to a shared temp directory; the task could be used to run any command as SYSTEM.
 
