@@ -18,8 +18,7 @@ A scheduled task created under the Administrator account ran cmd.exe as LocalSys
 - T1057 Process Discovery (tasklist)
 
 ## Root cause
-Valid Administrator credentials were used to create a SYSTEM-level task, a privilege escalation path that does not require exploiting a vulnerability.
-
+The task was created by the Administrator account. The data does not show how that account was accessed.
 ## Impact
 Discovery output written to a shared temp directory; the task could be used to run any command as SYSTEM.
 
