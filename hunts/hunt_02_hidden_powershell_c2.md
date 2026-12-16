@@ -12,14 +12,14 @@ EVTX `LM_sysmon_psexec_smb_meterpreter` (Sysmon 1, 3, 10, 13, 18). Filename sugg
 - Event 3: System (PID 4) connects from port 445 to 10.0.2.19:33801 (SMB reply traffic, supporting only).
 
 ## Coverage check
-- Rule `hidden_encoded_powershell_child.yml`: 1 match on the attack file, 0 on the Mordor control (N process-creation events).
+- Rule `hidden_encoded_powershell_child.yml`: 2 matches in the attack file, both from one chain: the outer launcher (its arguments contain the encoded payload) and the encoded child.
 
 ## Negative control
-(paste Step 3 result)
+- Mordor `psh_webserver`: 0 matches of 3 process-creation (event 1) records. Limited control, since the file has few process-creation events.
 
 ## Known gaps
 - Port 4444 is the default Metasploit listener and is not a complete indicator. A network rule on powershell.exe outbound connections would be needed for broader coverage.
 - T1021.002 is not validated here: the SMB evidence is reply traffic only.
 
 ## Conclusion
-(Hypothesis supported by process and network evidence in a single file. Detection rule validated on attack data with a limited negative control.)
+Rule validated as detecting the launch chain. It flags both the launcher and the child, so one incident produces two alerts. Analysts should treat them as a single incident.
