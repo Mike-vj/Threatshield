@@ -1,0 +1,27 @@
+title: Scheduled Task Action Runs From User-Writable Path
+id: 3d7c1e9a-5b2f-4a8d-b6e0-9f4c2a1d7b63
+status: experimental
+description: Detects a scheduled task whose action points at an executable in a user-writable folder such as C:\Users\Public, AppData, ProgramData, or Temp, a common way to run privilege-escalation tools as SYSTEM.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Thanush
+date: 2026/12/16
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+    TaskContent|contains:
+      - '\Users\Public\'
+      - '\AppData\'
+      - '\ProgramData\'
+      - '\Temp\'
+  condition: selection
+falsepositives:
+  - Legitimate software that installs scheduled tasks from ProgramData or AppData (verify the publisher and path)
+level: high
