@@ -4,12 +4,13 @@
 A hidden, encoded PowerShell launcher ran as NT AUTHORITY\SYSTEM on host IEWIN7 (10.0.2.18) and started a child PowerShell that decoded and ran a base64/gzip payload. The same process opened an outbound TCP connection to 10.0.2.19 on port 4444.
 
 ## Timeline
-| TimeCreated | Sysmon ID | Process | Detail |
+| TimeCreated (local) | Sysmon ID | Process | Detail |
 |---|---|---|---|
-| 05/01/2019 01:56:52 | 1 | powershell.exe (launcher) | -noni -nop -w hidden -c with base64/gzip script block, parent powershell.exe |
-| 05/01/2019 01:56:52 | 1 | powershell.exe (child) | -noni -nop -w hidden -c, decodes FromBase64String and GzipStream |
-| 30-04-2019 20:26:52.794 | 3 | powershell.exe (SYSTEM) | TCP 10.0.2.18:49160 to 10.0.2.19:4444 |
-| 30-04-2019 20:26:53.529 | 3 | System (PID 4) | TCP 10.0.2.18:445 to 10.0.2.19:33801 (SMB reply traffic) |
+| 01-05-2019 01:56:52 | 1 | cmd.exe | Parent of launcher chain |
+| 01-05-2019 01:56:52 | 1 | powershell.exe (launcher) | -noni -nop -w hidden -c, decodes base64/gzip payload |
+| 01-05-2019 01:56:52 | 1 | powershell.exe (child) | -noni -nop -w hidden -c, decodes FromBase64String and GzipStream |
+| 01-05-2019 01:56:53 | 3 | System (PID 4) | TCP 10.0.2.18:445 to 10.0.2.19:33801 (SMB reply traffic) |
+| 01-05-2019 01:56:54 | 3 | powershell.exe (SYSTEM) | TCP 10.0.2.18 to 10.0.2.19:4444 |
 
 ## Evidence
 - Event 1 (launcher): command line includes if([IntPtr]::Size -eq 4) and selects 32- or 64-bit powershell.exe before launching the child
