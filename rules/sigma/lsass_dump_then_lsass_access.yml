@@ -1,0 +1,29 @@
+title: LSASS Access Within One Minute of a comsvcs MiniDump Process
+id: 1e9c4b7a-6d2f-4a8e-b3c5-7f0a2d9e4b61
+status: experimental
+description: Correlates the rundll32 process that runs comsvcs.dll MiniDump with an access to lsass.exe from that same process within one minute. The pair is the complete LSASS dump chain from PB-03.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Thanush
+date: 2026/12/17
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+correlation:
+  type: temporal_ordered
+  rules:
+    - 7d2e9b4c-1a3f-4c8e-a6d5-2f8b9e0c4d21
+    - 3c1f7a2e-8b4d-4e5a-9f10-6a2d1c7e0b11
+  group-by:
+    - Computer
+    - ProcessGuid
+  timespan: 1m
+  aliases:
+    ProcessGuid:
+      - rule: 7d2e9b4c-1a3f-4c8e-a6d5-2f8b9e0c4d21
+        field: ProcessGuid
+      - rule: 3c1f7a2e-8b4d-4e5a-9f10-6a2d1c7e0b11
+        field: SourceProcessGUID
+falsepositives:
+  - Security products and debuggers that read LSASS memory (verify the source process before escalating)
+level: critical
