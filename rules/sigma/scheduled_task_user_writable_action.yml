@@ -21,7 +21,8 @@ detection:
       - '\AppData\'
       - '\ProgramData\'
       - '\Temp\'
-  condition: selection
-falsepositives:
-  - Legitimate software that installs scheduled tasks from ProgramData or AppData (verify the publisher and path)
-level: high
+  filter_defender:
+    TaskContent|contains|all:
+      - '\ProgramData\Microsoft\Windows Defender\Platform\'
+      - 'MpCmdRun.exe'
+  condition: selection and not filter_defender
