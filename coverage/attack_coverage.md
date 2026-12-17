@@ -1,9 +1,9 @@
 # ATT&CK Coverage Matrix
 
 Status key:
-- **Validated**: rule written, tested against attack data, and negative-tested against benign data
-- **Data identified**: telemetry found in a dataset, rule not yet written or tested
-- **Not started**: no data or rule yet
+- **Covered**: rule tested on attack data and a benign control, with a documented false-positive review
+- **Partially Covered**: rule tested, but the control is limited or not run, or some behavior is untested
+- **Not Covered**: no tested rule
 
 | Technique | Name | Tactic | Data source | Rule | Status |
 |---|---|---|---|---|---|
@@ -12,7 +12,7 @@ Status key:
 | T1547.001 | Registry Run Keys / Startup Folder | Persistence | EVTX `persistence_startup_UserShellStartup_Folder_Changed` (Sysmon 13) | `registry_startup_folder_redirect.yml` | **Validated** |
 | T1059.001 | PowerShell | Execution | EVTX `phish_windows_credentials_powershell_scriptblockLog_4104` (4104) | `powershell_base64_gzip_scriptblock.yml` | **Validated** (base64/gzip payload; benign control 0 of 20 matches) |
 | T1053.005 | Scheduled Task | Persistence | EVTX `temp_scheduled_task_4698_4699`, `LM_ScheduledTask_ATSVC_target_host`, `PrivEsc_SeImpersonatePriv_enabled_back_for_upnp_localsvc_4698` (Security 4698) | `scheduled_task_cmd_temp_output.yml`, `scheduled_task_user_writable_action.yml` | **Validated** (cmd/Temp: 2 matches; user-writable: 1 match; benign control: 10 events, 0 matches) |
-| T1021.002 | SMB/Windows Admin Shares | Lateral Movement | Not yet located | Not written | Not started |
+| T1021.002 | SMB/Windows Admin Shares | Lateral Movement | EVTX `persist_valid_account_guest_rid_hijack` (Sysmon 13, PSEXESVC service install) | `psexec_service_install.yml` | **Partially Covered**: 1 match on attack data; negative control not run (no Sysmon on test hosts); SMB network traffic not tested |
 | T1078 | Valid Accounts | Initial Access | EVTX `persist_valid_account_guest_rid_hijack` (not yet verified) | Not written | Not started |
 
 ## Negative controls
@@ -22,3 +22,4 @@ Status key:
 ## Known gaps
 - T1059.001: the obfuscated download cradle in the phish file (event 1, ScriptBlock ID fdd51159-9602-40cb-839d-c31039ebbc3a) is not detected by the base64/gzip rule. A separate string-based rule is needed.
 - T1053.005: the lateral-movement task file `LM_ScheduledTask_ATSVC_target_host` is not tested. The rule only covers the cmd.exe temp-redirect pattern.
+- T1021.002 sample: the same file contains a MSBuild.exe write to the Guest account's SAM key (Users\000001F5). The RID change cannot be confirmed because the Details field is binary. Not covered by a rule.
