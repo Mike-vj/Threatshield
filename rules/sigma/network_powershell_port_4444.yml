@@ -1,0 +1,22 @@
+title: PowerShell Outbound Connection to Port 4444
+id: 9e2a6c4f-3b1d-4f7a-8c58-1d0e7b9a2f36
+status: experimental
+description: Detects powershell.exe opening an outbound TCP connection to port 4444, the default Metasploit listener port. Used as the second step in correlation, not alerted on alone.
+references:
+  - https://attack.mitre.org/techniques/T1571/
+tags:
+  - attack.command_and_control
+  - attack.t1571
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    DestinationPort: 4444
+    Initiated: 'true'
+  condition: selection
+falsepositives:
+  - Legitimate software that uses port 4444
+level: informational
+generate: false

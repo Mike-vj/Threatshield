@@ -1,0 +1,23 @@
+title: Hidden Encoded PowerShell Followed by Connection to Port 4444
+id: 7a3f9d1e-5c2b-4e6a-8f74-0b9c3e1d5a28
+status: experimental
+description: Correlates a hidden, encoded PowerShell process with an outbound connection to port 4444 from the same process within one minute. This is the C2 chain from Case 02.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+tags:
+  - attack.execution
+  - attack.command_and_control
+  - attack.t1059.001
+  - attack.t1571
+correlation:
+  type: temporal_ordered
+  rules:
+    - 6c4e2a8f-1d7b-4e3c-9a52-8f0b6d3e1c97
+    - 9e2a6c4f-3b1d-4f7a-8c58-1d0e7b9a2f36
+  group-by:
+    - Computer
+    - ProcessGuid
+  timespan: 1m
+falsepositives:
+  - Administrative tools that use encoded hidden PowerShell and connect to a fixed high port (review the destination)
+level: critical
