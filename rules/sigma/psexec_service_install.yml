@@ -1,0 +1,21 @@
+title: PsExec Service Installed on Remote Host
+id: 2b8f4d6e-9a1c-4e7b-b3f5-6c0d8a2e1f74
+status: experimental
+description: Detects creation of the PSEXESVC service, the service PsExec installs on a target host to run commands remotely over SMB.
+references:
+  - https://attack.mitre.org/techniques/T1021/002/
+author: Thanush
+date: 2026/12/17
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: '\Services\PSEXESVC\ImagePath'
+  condition: selection
+falsepositives:
+  - Administrators using PsExec for legitimate remote administration (verify the host and the user)
+level: high
