@@ -24,7 +24,6 @@ detection:
     CommandLine|contains:
       - 'FromBase64String'
       - '-enc'
-  condition: selection_image and selection_hidden and selection_encoded
-falsepositives:
-  - Administrative scripts that use encoded commands with a hidden window (review the parent process)
-level: high
+  filter_launcher:
+    CommandLine|contains: 'IntPtr]::Size'
+  condition: selection_image and selection_hidden and selection_encoded and not filter_launcher
