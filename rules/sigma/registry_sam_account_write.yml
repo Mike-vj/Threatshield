@@ -1,0 +1,24 @@
+title: Registry Write to SAM Account Database by Non-System Process
+id: 5d1c8e3a-7f2b-4a9d-8c61-0e4b9f3a2d58
+status: experimental
+description: Detects a process other than the Local Security Authority writing to a user's key in the SAM account database. Writes here can change account properties such as the RID, which can grant administrator rights to a guest account.
+references:
+  - https://attack.mitre.org/techniques/T1112/
+tags:
+  - attack.defense_evasion
+  - attack.privilege_escalation
+  - attack.t1112
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: '\SAM\SAM\Domains\Account\Users\'
+  filter_lsass:
+    Image|endswith:
+      - '\lsass.exe'
+      - '\services.exe'
+  condition: selection and not filter_lsass
+falsepositives:
+  - Account management tools that modify SAM entries during legitimate administration (verify the process and the account)
+level: high
