@@ -4,7 +4,7 @@
 ThreatShield is a detection engineering project. It builds rules that spot attacker behavior in Windows event logs, then tests each rule on known attack data and on normal activity, to confirm it catches the attack without flagging routine work.
 
 ## What was delivered
-- Five validated attack techniques from the MITRE ATT&CK framework, each with a detection rule and a benign control.
+- Five techniques fully covered, each with a detection rule, an attack test, and a benign control. Six more are partially covered, with the remaining gaps stated in the coverage matrix.
 - Two threat hunts that search historical event data for patterns the rules might miss.
 - Two incident case reports showing how a detection becomes an investigation, with timelines and closure decisions.
 - Three incident response playbooks that tell an analyst what to do when each detection fires.
