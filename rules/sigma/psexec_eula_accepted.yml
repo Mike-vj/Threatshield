@@ -1,0 +1,21 @@
+title: PsExec EULA Accepted Registry Write
+id: 3e7b1a9c-5d4f-4c2e-9a86-b0f2d8e6c143
+status: experimental
+description: Detects the registry value that records acceptance of the PsExec license agreement. Windows writes it the first time a user runs PsExec, so it shows that PsExec was run interactively, often before remote service installation.
+references:
+  - https://attack.mitre.org/techniques/T1569/002/
+tags:
+  - attack.lateral_movement
+  - attack.execution
+  - attack.t1569.002
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: '\Software\Sysinternals\PsExec\EulaAccepted'
+    Image|contains: 'PsExec'
+  condition: selection
+falsepositives:
+  - Administrators who run PsExec for legitimate remote administration (verify the user and host)
+level: medium
