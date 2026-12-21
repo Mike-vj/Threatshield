@@ -15,10 +15,9 @@ detection:
   selection_security:
     Channel: Security
     EventID: 1102
-  selection_system:
+    selection_system:
     Channel: System
     EventID: 104
-  condition: 1 of selection_*
-falsepositives:
-  - Administrators clearing logs during approved maintenance (verify the account and host)
-level: high
+    Message|contains:
+      - 'Security log file was cleared'
+      - 'System log file was cleared'
