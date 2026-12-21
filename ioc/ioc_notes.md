@@ -26,9 +26,10 @@ Indicators below come from the sample data used in the cases and hunts. Each ent
 
 ## Open research
 
-The PRD asks for context from published threat intelligence. Before this section is final, verify and cite:
-- Metasploit's default listener port (4444) on the Metasploit project documentation
-- The comsvcs.dll MiniDump method on the LOLBAS project entry for rundll32
-- PsExec's service and EULA behavior on the Sysinternals documentation
+## Sources
 
-Record the page title and date for each citation. Do not cite a source you haven't opened.
+1. **comsvcs.dll MiniDump as an LSASS dump method.** LOLBAS Project, comsvcs.dll entry (data file): https://raw.githubusercontent.com/LOLBAS-Project/LOLBAS/master/yml/OSLibraries/comsvcs.yml. Lists `rundll32 comsvcs.dll MiniDump {LSASS_PID}` as a dump of lsass.exe, mapped to T1003.001. Accessed 21-12-2026.
+2. **Metasploit default listener port 4444.** Metasploit Framework API, Msf::Handler::Reverse: https://docs.metasploit.com/api/Msf/Handler/Reverse.html. Shows `Opt::LPORT(4444)` as the default. Accessed 21-12-2026.
+3. **PsExec purpose and -accepteula.** Microsoft Learn, Sysinternals PsExec: https://learn.microsoft.com/sysinternals/downloads/psexec. Describes PsExec as a tool to execute processes on other systems, and -accepteula as the flag that suppresses the license dialog. Accessed 21-12-2026.
+
+Note: the PSEXESVC service and its artifacts (service 7045, PSEXESVC.exe, event 5145) are documented independently by JPCERT/CC: https://jpcertcc.github.io/ToolAnalysisResultSheet/details/PsExec.htm. The EULA registry write is not documented by Microsoft; it is supported only by our sample data (Sysmon 13), so cite the file, not an external source.
