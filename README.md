@@ -4,13 +4,26 @@ A detection engineering and threat hunting project. It contains Sigma detection 
 
 ## Validated techniques
 
+## Covered techniques (rule, attack test, benign control)
+
 | Technique | Name | Rule(s) | Attack test | Benign control |
 |---|---|---|---|---|
-| T1003.001 | LSASS Memory | `lsass_access.yml`, `lsass_comsvcs_minidump.yml` | 2 and 1 matches | 0 matches (Mordor `psh_httplistener`) |
-| T1547.001 | Startup Folder Redirect | `registry_startup_folder_redirect.yml` | 1 match | 0 matches |
-| T1070.001 | Clear Windows Event Logs | `clear_windows_event_logs.yml` | 1 match | 0 matches (EVTX `de_powershell_execpolicy_changed_sysmon_13`) |
-| T1059.001 | PowerShell | `powershell_base64_gzip_scriptblock.yml` | 1 match | 0 of 20 events (live VM script blocks) |
-| T1053.005 | Scheduled Task | `scheduled_task_cmd_temp_output.yml`, `scheduled_task_user_writable_action.yml` | 2 and 1 matches | 0 matches of 10 events (live host and VM) |
+| T1003.001 | LSASS Memory | `lsass_access`, `lsass_comsvcs_minidump`, `lsass_dump_then_lsass_access` | 2, 1, and 2 chains | 0 matches (Mordor `psh_httplistener`, limited) |
+| T1547.001 | Startup Folder Redirect | `registry_startup_folder_redirect` | 1 match | 0 of 15 Sysmon 13 events (limited) |
+| T1070.001 | Clear Windows Event Logs | `clear_windows_event_logs` | 1 match | 0 matches (tuned in pass 3) |
+| T1053.005 | Scheduled Task | `scheduled_task_cmd_temp_output`, `scheduled_task_user_writable_action`, `scheduled_task_create_then_delete_temp` | 2, 1, and timing 0.03 s | 0 of 10 live events; Defender excluded (pass 2) |
+| T1218.011 | Rundll32 | `rundll32_user_writable_dll` | 3 matches | 0 matches (Mordor `psh_httplistener`, limited) |
+
+## Partially covered
+
+| Technique | Name | Rule(s) | Limit |
+|---|---|---|---|
+| T1059.001 | PowerShell | `powershell_base64_gzip_scriptblock`, `hidden_encoded_powershell_child`, `hidden_powershell_then_port_4444` | Obfuscated download cradle not detected |
+| T1112 | Modify Registry | `registry_sam_account_write` | Control limited; no tuning on it yet |
+| T1021.002 | SMB/Windows Admin Shares | `psexec_service_install` | Negative control not run (no Sysmon on test hosts) |
+| T1569.002 | Service Execution | `psexec_eula_accepted` | Usage indicator, not a technique on its own |
+| T1071.001 | Web Protocols | `hidden_powershell_then_port_4444` | No benign network control |
+| T1571 | Non-Standard Port | `network_powershell_port_4444` (base rule only) | Does not alert alone |
 
 See `coverage/attack_coverage.md` for the full matrix, including techniques not yet covered and known gaps.
 
