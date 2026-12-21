@@ -1,0 +1,27 @@
+title: rundll32 Loads Module From User-Writable or ProgramData Path
+id: 8f3a2c7d-4e1b-4b9a-a6d2-1c5e0f9b7a34
+status: experimental
+description: Detects rundll32.exe whose command line references a DLL or argument under a user-writable or ProgramData folder. Includes the 8.3 short name PROGRA~3 for ProgramData, which attackers use to avoid full-path matches.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+tags:
+  - attack.defense_evasion
+  - attack.execution
+  - attack.t1218.011
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\rundll32.exe'
+  selection_path:
+    CommandLine|contains:
+      - '\ProgramData\'
+      - '\PROGRA~3\'
+      - '\AppData\'
+      - '\Users\Public\'
+      - '\Temp\'
+  condition: selection_image and selection_path
+falsepositives:
+  - Installers and updaters that load helper DLLs from ProgramData through rundll32 (verify the DLL publisher and path)
+level: high
